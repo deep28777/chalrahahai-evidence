@@ -1,0 +1,26 @@
+name: Archive completed Indian days
+on:
+  schedule:
+    - cron: "47 19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-evidence
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.repository == 'deep28777/chalrahahai-evidence' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: node archive.mjs
+      - name: Commit only verified evidence
+        run: |
+          git config user.name 'chalrahahai-evidence'
+          git config user.email 'deep28777@users.noreply.github.com'
+          git add -- days
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive completed IST days"
+          git push origin HEAD:main
