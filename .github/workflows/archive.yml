@@ -1,7 +1,8 @@
 name: Archive completed Indian days
 on:
   schedule:
-    - cron: "47 19 * * *"
+    - cron: '47 19 * * *'
+    - cron: '56 10 * * *'
   workflow_dispatch:
 permissions:
   contents: write
