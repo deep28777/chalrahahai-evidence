@@ -3,7 +3,7 @@
 [Dashboard](https://deep28777.github.io/chalrahahai/) · [Method](https://deep28777.github.io/chalrahahai/method.html) · [Daily files](days/)
 
 This independent record starts on 26 December 2026 at 22:46 IST. The first day is partial.
-A scheduled GitHub Actions job checks completed days at 01:17 IST. Scheduled jobs may be delayed.
+A scheduled GitHub Actions job checks completed days at 01:17 IST and again at 16:26 IST. Scheduled jobs may be delayed.
 Each folder uses the Indian calendar date. Each file is named by its hour in India.
 The hourUTC field gives the same start time in UTC.
 

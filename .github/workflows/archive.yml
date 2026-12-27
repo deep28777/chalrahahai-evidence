@@ -4,6 +4,12 @@ on:
     - cron: '47 19 * * *'
     - cron: '56 10 * * *'
   workflow_dispatch:
+    inputs:
+      backup:
+        description: Automatic catch-up
+        type: boolean
+        default: false
+run-name: ${{ inputs.backup && 'Cloudflare catch-up' || github.workflow }}
 permissions:
   contents: write
 concurrency:
